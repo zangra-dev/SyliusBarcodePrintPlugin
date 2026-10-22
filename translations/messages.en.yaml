@@ -51,7 +51,7 @@ zangra_barcode_print:
             agent_url: Agent URL
             default_help: "Preselected in the print dialog. Only one printer can be the default."
     print:
-        button: Print label
+        button: Print barcode
         title: Print label
         template: Template
         printer: Printer

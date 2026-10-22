@@ -51,7 +51,7 @@ zangra_barcode_print:
             agent_url: Agent-URL
             default_help: "Voorgeselecteerd in het afdrukvenster. Slechts één printer kan de standaard zijn."
     print:
-        button: Label printen
+        button: Barcode printen
         title: Label printen
         template: Sjabloon
         printer: Printer

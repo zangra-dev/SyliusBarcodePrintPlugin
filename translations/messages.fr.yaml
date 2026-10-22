@@ -51,7 +51,7 @@ zangra_barcode_print:
             agent_url: URL de l'agent
             default_help: "Présélectionné dans la fenêtre d'impression. Une seule imprimante peut être celle par défaut."
     print:
-        button: Imprimer l'étiquette
+        button: Imprimer code barre
         title: Imprimer l'étiquette
         template: Modèle
         printer: Imprimante
