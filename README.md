@@ -214,6 +214,18 @@ final class MadeInProvider implements PrintableItemVariablesProviderInterface
 - With several providers the results are merged; for the same key the provider with the highest `priority` wins.
 - Providers run once per order item when the page is rendered, so avoid per-item queries.
 
+### Changing the listed rows from the host application
+
+The print dialog depends on `PrintableOrderItemsInterface` (service `zangra_sylius_barcode_print.label.printable_order_items`, also aliased on the interface). To add or remove rows (for example the EANs of the parts of a composed product), decorate the service in the host application:
+
+```yaml
+App\Common\Barcode\Label\MyPrintableOrderItems:
+    decorates: zangra_sylius_barcode_print.label.printable_order_items
+    arguments: ['@.inner']
+```
+
+The decorator implements `PrintableOrderItemsInterface` and returns rows shaped `{code, ean, quantity, variables}`.
+
 ### Assets
 
 The print modal is rendered by Twig (`templates/admin/print_button.html.twig`), driven by a Stimulus controller (`assets/admin/controllers/print-dialog_controller.js`) and styled by `assets/admin/scss/print-dialog.scss`. The plugin entrypoint `assets/admin/entrypoint.js` starts its own Stimulus application, registers the controller and imports the styles, so the host application only has to build and load it. With the Sylius test application this is `plugin-admin-entry` (already loaded by its admin templates). In your own Sylius admin Webpack Encore config add the entry and load it in the admin layout (needs `@hotwired/stimulus` and the Sass loader):

@@ -11,7 +11,7 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 /**
  * Turns an order into the printable rows of the batch print dialog: the order items whose variant has an EAN.
  */
-final class PrintableOrderItems
+final class PrintableOrderItems implements PrintableOrderItemsInterface
 {
     /** Template variable keys that are always taken from the order item itself. */
     private const RESERVED_KEYS = ['code', 'ean13'];

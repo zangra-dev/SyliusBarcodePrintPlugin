@@ -82,6 +82,7 @@
         <service id="Zangra\SyliusBarcodePrintPlugin\Label\LabelRenderer" alias="zangra_sylius_barcode_print.label.renderer" />
         <service id="Zangra\SyliusBarcodePrintPlugin\Label\TemplateFileLocator" alias="zangra_sylius_barcode_print.label.template_file_locator" />
         <service id="Zangra\SyliusBarcodePrintPlugin\Label\PrintableOrderItems" alias="zangra_sylius_barcode_print.label.printable_order_items" />
+        <service id="Zangra\SyliusBarcodePrintPlugin\Label\PrintableOrderItemsInterface" alias="zangra_sylius_barcode_print.label.printable_order_items" />
         <service id="Zangra\SyliusBarcodePrintPlugin\Label\IconRegistry" alias="zangra_sylius_barcode_print.label.icon_registry" />
         <service id="Zangra\SyliusBarcodePrintPlugin\Label\Transport\ServerTcpTransport" alias="zangra_sylius_barcode_print.label.transport.server_tcp" />
     </services>

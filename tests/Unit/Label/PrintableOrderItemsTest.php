@@ -12,6 +12,7 @@ use Sylius\Component\Core\Model\ProductVariant;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Zangra\SyliusBarcodePrintPlugin\Label\PrintableItemVariablesProviderInterface;
 use Zangra\SyliusBarcodePrintPlugin\Label\PrintableOrderItems;
+use Zangra\SyliusBarcodePrintPlugin\Label\PrintableOrderItemsInterface;
 
 final class PrintableOrderItemsTest extends TestCase
 {
@@ -49,6 +50,11 @@ final class PrintableOrderItemsTest extends TestCase
         $order = $this->order([$this->item('abc.001', '5415249002848', 1)]);
 
         self::assertSame([], $this->service('doesNotExist')->forOrder($order));
+    }
+
+    public function testTheServiceImplementsTheInterface(): void
+    {
+        self::assertInstanceOf(PrintableOrderItemsInterface::class, $this->service());
     }
 
     public function testProviderVariablesAreMergedAndFiltered(): void

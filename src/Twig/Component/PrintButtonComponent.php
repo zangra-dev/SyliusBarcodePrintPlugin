@@ -10,6 +10,7 @@ use Zangra\SyliusBarcodePrintPlugin\Entity\LabelPrinter;
 use Zangra\SyliusBarcodePrintPlugin\Entity\LabelTemplate;
 use Zangra\SyliusBarcodePrintPlugin\Label\IconRegistry;
 use Zangra\SyliusBarcodePrintPlugin\Label\PrintableOrderItems;
+use Zangra\SyliusBarcodePrintPlugin\Label\PrintableOrderItemsInterface;
 
 /**
  * Hookable "Print label" button. Usage:
@@ -50,7 +51,7 @@ final class PrintButtonComponent
         private readonly ObjectRepository $templateRepository,
         private readonly ObjectRepository $printerRepository,
         private readonly IconRegistry $icons,
-        private readonly PrintableOrderItems $printableOrderItems,
+        private readonly PrintableOrderItemsInterface $printableOrderItems,
     ) {
     }
 
